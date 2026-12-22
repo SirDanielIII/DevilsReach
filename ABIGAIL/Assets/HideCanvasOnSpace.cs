@@ -4,14 +4,10 @@ public class HideCanvasOnSpace : MonoBehaviour
 {
     public GameObject canvasToHide;
 
-    void Update()
+    void Awake()
     {
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            if (canvasToHide != null)
-            {
-                canvasToHide.SetActive(false);
-            }
-        }
+        // The Chapel still references its old entry prompt. Dialogue now starts on its own.
+        if (canvasToHide != null)
+            canvasToHide.SetActive(false);
     }
 }

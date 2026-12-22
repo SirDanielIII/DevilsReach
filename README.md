@@ -10,19 +10,46 @@ players to think critically and use past knowledge. The blend of 2D platformer a
 The time-travel and retro-cognition elements offer a fresh twist, engaging players in an immersive story across different eras. This game promises an exciting journey through time,
 blending action, exploration, and narrative for mystery, western, and innovative gameplay fans.
 
-## Play and build
+## Play v1.0.2
 
-Download [v1.0.1 for Windows](https://github.com/SirDanielIII/DevilsReach/releases/download/v1.0.1/Devils_Reach-1.0.1_win64.zip), extract the archive and run `ABIGAIL.exe` alongside its data folders. The game starts in a movable, resizable window. Press **F11** or **Alt+Enter** to toggle fullscreen. The window returns to its previous size when you exit fullscreen.
+- Download **[Windows 64-bit](https://github.com/SirDanielIII/DevilsReach/releases/download/v1.0.2/Devils_Reach-1.0.2_win64.zip)**. Extract the whole ZIP and run `ABIGAIL.exe`. Drag the title bar to move the window or its edges to resize it.
+- Download **[WebGL for desktop browsers](https://github.com/SirDanielIII/DevilsReach/releases/download/v1.0.2/Devils_Reach-1.0.2_web.zip)**. Extract the ZIP and [serve the folder over HTTP](web/README.md#play-in-a-browser).
 
-For browsers, extract [v1.0.1 for web](https://github.com/SirDanielIII/DevilsReach/releases/download/v1.0.1/Devils_Reach-1.0.1_web.zip) and serve the folder over HTTP. From a local build, run `python -m http.server 8261 --bind 127.0.0.1 --directory Builds/WebGL` and open [the game](http://127.0.0.1:8261/).
+### Saving and finishing
 
-Open `ABIGAIL` in Unity **6000.7.1f1** with Windows and Web Build Support. Choose **Build → Devil's Reach → Windows** or **Web**. Both targets use the same scenes and game scripts. To build and package both from the repository root with the editor closed, run
+The game saves locally at scene changes and checkpoints. Choose **Main Menu** from the pause screen to save before leaving. **Continue Game** appears when a save is available. It resumes the saved scene or checkpoint with your health, stamina and key. Dialogue and unfinished puzzles restart from the beginning of that scene.
+
+After the final dialogue, press **Space** or click **Main Menu** on the ending screen. **Replay Ending** lets you revisit the final scene. **New Game** replaces your save. Windows and web saves are separate, and the browser keeps progress for the site where you played.
+
+## Controls
+
+Open **Controls** on the main menu for an in-game reference. Both Unity builds use the same gameplay controls.
+
+| Action | Input |
+| --- | --- |
+| Select a menu item | Click |
+| Advance dialogue | Space |
+| Walk, sprint, jump | A/D or Left/Right arrows to walk, hold Left Shift to sprint, Space to jump |
+| Enter or leave a cave | R when prompted |
+| Move in a cave | WASD or arrow keys |
+| Use the return pad | R while standing on the pad at a locked gate |
+| Move the chapel spotlight | Stand close and tap E to grab it. Walk to move it. Tap E again to release. |
+| Aim the spotlight | With the spotlight grabbed, hold Q to rotate counterclockwise or E to rotate clockwise. |
+| Preview the chapel window | R to look outside, then R again to return |
+| Change saloon view | A/D or Left/Right arrows move one view at a time. Press the opposite direction to return to the front. |
+| Break or reset bottles | Click a bottle in the front view. Space resets the bottles. Click Continue after solving. |
+| Pause or resume | Esc. Choose Main Menu while paused to return to the title. |
+| Toggle fullscreen | F11 or Alt+Enter. Browser support varies. Windows restores your previous window size. |
+
+## Build from source
+
+Open `ABIGAIL` in Unity **6000.7.1f1** with Windows and Web Build Support. Choose **Build > Devil's Reach > Windows** or **Web**. To package both players, close the editor and run this from the repository root.
 
 ```powershell
 python web/unity_build.py --target both
 ```
 
-The players go into `Builds/Windows` and `Builds/WebGL`. The command also creates `releases/Devils_Reach-1.0.1_win64.zip` and `releases/Devils_Reach-1.0.1_web.zip`.
+The players go into `Builds/Windows` and `Builds/WebGL`. The ZIPs go into `releases/` as `Devils_Reach-1.0.2_win64.zip` and `Devils_Reach-1.0.2_web.zip`.
 
 ## How To Contribute
 

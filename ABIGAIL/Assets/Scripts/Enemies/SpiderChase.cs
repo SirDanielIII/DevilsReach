@@ -8,6 +8,7 @@ public class SpiderChase : MonoBehaviour
     public float chaseDistance = 40f;
     public float startChaseDistance = 20f;
     private bool isChasing = false;
+    public bool IsChasing => isChasing && player.activeInHierarchy;
     private Rigidbody2D rb;
     private Health playerHealth;
     public LayerMask obstacleLayer;

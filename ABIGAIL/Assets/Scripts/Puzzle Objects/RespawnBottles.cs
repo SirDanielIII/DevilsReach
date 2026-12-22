@@ -16,7 +16,7 @@ public class RespawnBottles : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (!QuitMenuController.isMenuOpen && Input.GetKeyDown(KeyCode.Space))
         {
             foreach (GameObject bottle in bottles)
             {

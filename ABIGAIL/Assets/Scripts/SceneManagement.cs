@@ -28,29 +28,32 @@ public class SceneManagement : MonoBehaviour
 
     public void LoadNextScene()
     {
-        SaveGameState();
         int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
         int nextSceneIndex = currentSceneIndex + 1;
 
         if (nextSceneIndex < SceneManager.sceneCountInBuildSettings)
         {
+            // Commit the destination and clear the old level's checkpoint together.
+            PlayerPrefs.SetInt("SavedScene", nextSceneIndex);
             ResetPlayerStateForNewLevel();
+            PlayerPrefs.Save();
             SceneManager.LoadScene(nextSceneIndex);
         }
         else
         {
-            SceneManager.LoadScene(0);
+            PlayerPrefs.SetInt("GameCompleted", 1);
+            SaveCurrentScene();
+            EndingScreen.Show();
         }
     }
 
-    public void ResetPlayerStateForNewLevel()
+    public static void ResetPlayerStateForNewLevel()
     {
         PlayerPrefs.DeleteKey("PlayerHealth");
         PlayerPrefs.DeleteKey("PlayerStamina");
         PlayerPrefs.DeleteKey("CheckpointPositionX");
         PlayerPrefs.DeleteKey("CheckpointPositionY");
         PlayerPrefs.DeleteKey("HasKey");
-        PlayerPrefs.Save();
     }
 
     public void SaveGameState()

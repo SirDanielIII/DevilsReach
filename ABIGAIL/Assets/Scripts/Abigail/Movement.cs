@@ -434,7 +434,8 @@ namespace Abigail
             // }
 
             // Jump Movement
-            if (Input.GetKeyDown(KeyCode.Space))
+            // FixedUpdate stops during pause. Do not queue a jump for the first frame back.
+            if (!QuitMenuController.isMenuOpen && Input.GetKeyDown(KeyCode.Space))
             {
                 if (grounded || isInQuicksand)
                 {

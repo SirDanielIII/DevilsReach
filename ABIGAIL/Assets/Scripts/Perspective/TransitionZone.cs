@@ -2,13 +2,18 @@ using UnityEngine;
 
 public class TransitionZone : MonoBehaviour
 {
-    private bool playerIsInside = false;
+    private Collider2D occupant;
+    public bool PlayerIsInside => occupant != null && occupant.isActiveAndEnabled;
     public AudioSource transitionSound;
     public bool musicPlaying = false;
 
     void Update()
     {
-        // Audio
+        // Changing perspectives disables the old player and can skip a trigger exit.
+        bool playerIsInside = PlayerIsInside;
+        if (!playerIsInside)
+            occupant = null;
+
         if (playerIsInside && !musicPlaying)
         {
             transitionSound.Play();
@@ -21,7 +26,7 @@ public class TransitionZone : MonoBehaviour
         }
         
         // Check if the player is inside the transition zone and presses "R"
-        if (playerIsInside && Input.GetKeyDown(KeyCode.R))
+        if (playerIsInside && Time.timeScale > 0 && Input.GetKeyDown(KeyCode.R))
         {
             GameManager.Instance.SwitchPerspective(gameObject);
         }
@@ -31,15 +36,15 @@ public class TransitionZone : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Abigail"))
         {
-            playerIsInside = true;
+            occupant = other;
         }
     }
 
     void OnTriggerExit2D(Collider2D other)
     {
-        if (other.gameObject.CompareTag("Abigail"))
+        if (other == occupant)
         {
-            playerIsInside = false;
+            occupant = null;
         }
     }
 }

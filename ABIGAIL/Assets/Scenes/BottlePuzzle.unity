@@ -938,19 +938,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Controls:
-
-    - Look from the front: R
-
-    - Look from the left: A |
-    Left Arrow
-
-    - Look from the right: D | Right Arrow
-
-    - Smash a bottle:
-    Left Click
-
-    - Reset bottle: Space Bar'
+  m_text:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e3a508f46205a450ab86ecd473293733, type: 2}
   m_sharedMaterial: {fileID: -5272844314220659175, guid: e3a508f46205a450ab86ecd473293733, type: 2}
@@ -1893,7 +1881,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &324069602
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3994,19 +3982,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Controls:
-
-    - Look from the front: R
-
-    - Look from the left: A |
-    Left Arrow
-
-    - Look from the right: D | Right Arrow
-
-    - Smash a bottle:
-    Left Click
-
-    - Reset bottle: Space Bar'
+  m_text:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e3a508f46205a450ab86ecd473293733, type: 2}
   m_sharedMaterial: {fileID: -5272844314220659175, guid: e3a508f46205a450ab86ecd473293733, type: 2}
@@ -4958,6 +4934,8 @@ MonoBehaviour:
   mainCamera: {fileID: 890730286}
   leftCamera: {fileID: 745147000}
   rightCamera: {fileID: 2061871140}
+  dismissButton: {fileID: 2004354185}
+  continueButton: {fileID: 1474511895}
 --- !u!4 &1124216422
 Transform:
   m_ObjectHideFlags: 0
@@ -5111,7 +5089,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1161348477
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5311,19 +5289,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Controls:
-
-    - Look from the front: R
-
-    - Look from the left: A |
-    Left Arrow
-
-    - Look from the right: D | Right Arrow
-
-    - Smash a bottle:
-    Left Click
-
-    - Reset bottle: Space Bar'
+  m_text:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e3a508f46205a450ab86ecd473293733, type: 2}
   m_sharedMaterial: {fileID: -5272844314220659175, guid: e3a508f46205a450ab86ecd473293733, type: 2}
@@ -5789,7 +5755,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1292936164
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7550,7 +7516,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1633848282
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8135,7 +8101,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1900300369
 MonoBehaviour:
   m_ObjectHideFlags: 0

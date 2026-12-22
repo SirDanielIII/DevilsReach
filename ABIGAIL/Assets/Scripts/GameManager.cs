@@ -25,12 +25,17 @@ public class GameManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject);
         }
         else if (Instance != this)
         {
             Destroy(gameObject);
         }
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
     }
 
     void Start()
@@ -39,6 +44,7 @@ public class GameManager : MonoBehaviour
         sideViewPlayer.SetActive(true);
         sideViewCamera.enabled = true;
         topDownCamera.enabled = false;
+        GameplayHints.Create(this);
     }
 
     public void SwitchPerspective(GameObject currentZone)
@@ -65,9 +71,17 @@ public class GameManager : MonoBehaviour
         StartCoroutine(EnableCamerasAfterDelay(0.1f));
     }
 
+    public void ResetCameraTracking()
+    {
+        // Discard velocity and damping history so teleports are never predicted as movement.
+        sideViewCamera.PreviousStateIsValid = false;
+        topDownCamera.PreviousStateIsValid = false;
+    }
+
     public IEnumerator EnableCamerasAfterDelay(float delay)
     {
         yield return new WaitForSeconds(delay);
+        ResetCameraTracking();
         sideViewCamera.enabled = true;
         topDownCamera.enabled = true;
     }
