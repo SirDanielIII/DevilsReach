@@ -14,7 +14,7 @@ public class Health : MonoBehaviour
     
     
 
-    private void Start()
+    private void Awake()
     {
         currentHealth = maxHealth;
         // Only set max health if healthBar is not null
@@ -22,6 +22,13 @@ public class Health : MonoBehaviour
         {
             healthBar.SetMaxHealth(maxHealth);
         }
+    }
+
+    public void RestoreHealth(int value)
+    {
+        currentHealth = Mathf.Clamp(value, 1, maxHealth);
+        if (healthBar != null)
+            healthBar.SetHealth(currentHealth);
     }
 
     private void Update()
@@ -61,6 +68,7 @@ public class Health : MonoBehaviour
         {
             GameManager.Instance.topDownPlayer.SetActive(false);
             GameManager.Instance.sideViewPlayer.SetActive(true);
+            GameManager.Instance.sideViewPlayer.GetComponent<Health>().RestoreHealth(currentHealth);
             GameManager.Instance.sideViewCamera.enabled = true;
             GameManager.Instance.topDownCamera.enabled = false;
             GameManager.Instance.isSideViewActive = true;

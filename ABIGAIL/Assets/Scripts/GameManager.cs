@@ -74,6 +74,11 @@ public class GameManager : MonoBehaviour
 
     private void MovePlayerToTargetPosition(Vector3 targetPosition)
     {
+        // Both views represent Abigail and share a health bar and a single save slot.
+        var source = isSideViewActive ? sideViewPlayer : topDownPlayer;
+        var destination = isSideViewActive ? topDownPlayer : sideViewPlayer;
+        destination.GetComponent<Health>().RestoreHealth(source.GetComponent<Health>().currentHealth);
+
         // Switch TO side view
         if (!isSideViewActive)
         {

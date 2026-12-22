@@ -42,11 +42,4 @@ public class QuitMenuController : MonoBehaviour
         Application.Quit();
     }
 
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-    {
-        if (scene.buildIndex != 0)
-        {
-            CheckpointManager.Instance?.LoadPlayerState();
-        }
-    }
 }
