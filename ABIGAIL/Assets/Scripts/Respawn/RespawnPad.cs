@@ -40,7 +40,7 @@ public class RespawnPad : MonoBehaviour
         {
             Destroy(tumbleweed);
         }
-        TumbleweedSpawner spawner = FindObjectOfType<TumbleweedSpawner>();
+        TumbleweedSpawner spawner = FindAnyObjectByType<TumbleweedSpawner>();
         if (spawner != null)
         {
             spawner.ResetSpawnPoints();

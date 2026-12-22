@@ -1,5 +1,5 @@
+using Unity.Cinemachine;
 using UnityEngine;
-using Cinemachine;
 using System.Collections.Generic;
 using System.Collections;
 public class GameManager : MonoBehaviour
@@ -8,8 +8,8 @@ public class GameManager : MonoBehaviour
     public GameObject sideViewPlayer;
     public GameObject topDownPlayer;
 
-    public CinemachineVirtualCamera sideViewCamera;
-    public CinemachineVirtualCamera topDownCamera;
+    public CinemachineVirtualCameraBase sideViewCamera;
+    public CinemachineVirtualCameraBase topDownCamera;
     public bool isSideViewActive = true;
     public List<TransitionMapping> transitionMappings;
     private float playerHeightOffset = 0.5f;

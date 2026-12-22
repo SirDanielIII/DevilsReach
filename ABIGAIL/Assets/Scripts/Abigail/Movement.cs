@@ -140,7 +140,7 @@ namespace Abigail
                 }
             }
 
-            rb.velocity = new Vector2(movement.x * speed, rb.velocity.y);
+            rb.linearVelocity = new Vector2(movement.x * speed, rb.linearVelocity.y);
         }
 
         private IEnumerator ApplyQuicksandDamage()
@@ -157,7 +157,7 @@ namespace Abigail
 
         private void SinkInQuicksand()
         {
-            rb.velocity = new Vector2(rb.velocity.x, quicksandSinkRate);
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, quicksandSinkRate);
         }
 
         private void HandleMovement()
@@ -170,7 +170,7 @@ namespace Abigail
                     speed *= crouchSlowdownMultiplier;
                 }
 
-                rb.velocity = new Vector2(movement.x * speed, rb.velocity.y);
+                rb.linearVelocity = new Vector2(movement.x * speed, rb.linearVelocity.y);
             }
             HandleJumping();
         }
@@ -208,7 +208,7 @@ namespace Abigail
         {
             if (isInQuicksand)
             {
-                rb.velocity = new Vector2(rb.velocity.x, quicksandJumpPower);
+                rb.linearVelocity = new Vector2(rb.linearVelocity.x, quicksandJumpPower);
                 rb.gravityScale = 0;
                 StartCoroutine(ResetJumpAfterDelay(quicksandJumpHoldTime));
             }
@@ -225,9 +225,9 @@ namespace Abigail
                 // // Clamp the value to ensure it doesn't go below zero
                 // stamina = Mathf.Clamp(stamina, 0f, Mathf.Infinity);
                 // // Do the jump
-                rb.velocity = isSprinting
-                    ? new Vector2(rb.velocity.x, jumpInitialPower + sprintJumpBoost * multiplier)
-                    : new Vector2(rb.velocity.x, jumpInitialPower);
+                rb.linearVelocity = isSprinting
+                    ? new Vector2(rb.linearVelocity.x, jumpInitialPower + sprintJumpBoost * multiplier)
+                    : new Vector2(rb.linearVelocity.x, jumpInitialPower);
                 jumpSound.Play();
             }
             doJump = false;
@@ -245,9 +245,9 @@ namespace Abigail
                     // Calculate the jump force based on the normalized hold time
                     float jumpForce = Mathf.Lerp(jumpInitialPower, jumpHoldPower, normalizedHoldTime);
                     // Apply the jump force
-                    rb.velocity = isSprinting
-                        ? new Vector2(rb.velocity.x, jumpForce * sprintJumpBoost)
-                        : new Vector2(rb.velocity.x, jumpForce);
+                    rb.linearVelocity = isSprinting
+                        ? new Vector2(rb.linearVelocity.x, jumpForce * sprintJumpBoost)
+                        : new Vector2(rb.linearVelocity.x, jumpForce);
                 }
                 else
                 {
@@ -491,7 +491,7 @@ namespace Abigail
             if (!CanBeKnockedBack()) return;
             lastKnockbackTime = Time.time;
             isKnockedBack = true;
-            rb.velocity = knockbackVelocity;
+            rb.linearVelocity = knockbackVelocity;
             StartCoroutine(ResetKnockbackState(duration));
         }
 

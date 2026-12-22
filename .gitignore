@@ -2,3 +2,5 @@
 /.vscode/
 .DS_Store
 ABIGAIL/.DS_Store
+/Builds/
+/releases/*.zip

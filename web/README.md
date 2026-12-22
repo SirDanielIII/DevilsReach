@@ -1,24 +1,23 @@
 ﻿# Devil's Reach for desktop browsers
 
-## Original Unity project for WebGL
+## Unity 6 WebGL build
 
-`web/Devils-Reach-UnityProject.zip` contains a prepared Unity 2022.3.18f1 project. Use this version to run the original C# gameplay and Unity Physics 2D. Compiling requires an activated editor and its matching WebGL Build Support module. This archive contains source, so it needs a build before it can be hosted.
+Extract [Devil's Reach v1.0.1 for web](https://github.com/SirDanielIII/DevilsReach/releases/download/v1.0.1/Devils_Reach-1.0.1_web.zip) and serve the directory containing `index.html` over HTTP. The browser player uses the C# scripts, Unity Physics 2D and enabled scenes from the Windows build. F11 uses the browser's fullscreen shortcut. Alt+Enter switches fullscreen when the browser permits it.
 
-Extract the archive into an empty directory and open the directory containing `Assets`, `Packages` and `ProjectSettings` in Unity. Switch the target to WebGL, then choose **Build → Devil's Reach WebGL** in the editor. Serve the resulting `Builds/WebGL` directory over HTTP.
+To rebuild, open `ABIGAIL` in Unity 6000.7.1f1 with Web Build Support installed. Choose **Build → Devil's Reach → Web**. The template displays only the game canvas. During a web build Unity disables buttons wired to `QuitGame` on the packaged scenes. The source scenes, Windows quit buttons and return-to-menu controls are unchanged.
 
-Alternatively, from the repository root, run the following to prepare and compile a new copy using the editor installed by Unity Hub.
+Alternatively, close the editor and run these commands from the repository root.
 
 ```powershell
 python web/unity_build.py
+python -m http.server 8261 --bind 127.0.0.1 --directory Builds/WebGL
 ```
 
-The command uses the version from `ABIGAIL/ProjectSettings/ProjectVersion.txt`. Pass `--editor "D:\path\to\Editor\Unity.exe"` for a different installation path or `--prepare-only` to regenerate only the project archive. A successful batch build writes `web/unity-dist` and `web/Devils-Reach-Unity-WebGL.zip`. The build log is `web/unity-build.log`.
+Open [http://127.0.0.1:8261/](http://127.0.0.1:8261/). The build script reads `ABIGAIL/ProjectSettings/ProjectVersion.txt` and uses Unity Hub's default install location. Pass `--editor "D:\path\to\Editor\Unity.exe"` to override it. The build log is `Builds/web.log`. Use `--target both` to also build Windows or `--prepare-only` to export the editable project to `web/Devils-Reach-UnityProject.zip`.
 
-The preparation script copies the project without modifying `ABIGAIL`. It disables each button wired to `QuitGame` and leaves `QuitToMainMenu` active. Five C# filenames and their matching metadata filenames are aligned with their MonoBehaviour class names for a clean import. Script contents, GUIDs, prefabs, physics settings, timing and enabled scene order are preserved. The HTML template displays only the Unity canvas. The Unity build uses the compiler shipped with the editor's WebGL module.
+## Earlier Emscripten prototype
 
-## Playable Emscripten port
-
-Extract [Devil's Reach 1.0.0 for web](../releases/Devils_Reach-1.0.0_web.zip) and serve the folder with any static HTTP server. For local play, the build also embeds the fonts and a copy of the Wasm module for browsers that allow opening the extracted `index.html` directly. Use HTTP for consistent saves.
+This separate port can still be built from source. For local play, it embeds the fonts and a copy of the Wasm module for browsers that allow opening the extracted `index.html` directly. Use HTTP for consistent saves.
 
 ### Build and run on Windows
 

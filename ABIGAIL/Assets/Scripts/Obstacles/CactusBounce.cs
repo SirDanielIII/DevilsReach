@@ -15,7 +15,7 @@ public class CactusBounce : MonoBehaviour
 
             if (playerMovement != null && playerRigidbody != null && !playerMovement.isKnockedBack)
             {
-                Vector2 incomingVelocityDirection = playerRigidbody.velocity.normalized;
+                Vector2 incomingVelocityDirection = playerRigidbody.linearVelocity.normalized;
                 
                 Vector2 knockbackVelocity = -incomingVelocityDirection * bounceForce;
 

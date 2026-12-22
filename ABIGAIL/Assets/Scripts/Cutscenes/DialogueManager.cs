@@ -12,7 +12,7 @@ public class DialogueManager : MonoBehaviour
 
     public Animator animator;
 
-    public Queue<string> sentences;
+    [System.NonSerialized] public Queue<string> sentences;
 
     // Start is called before the first frame update
     void Start()

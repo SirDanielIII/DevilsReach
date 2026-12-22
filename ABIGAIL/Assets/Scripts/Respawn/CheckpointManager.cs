@@ -32,7 +32,7 @@ public class CheckpointManager : MonoBehaviour
 
     public void SavePlayerStateAtCheckpoint()
     {
-        var player = FindObjectOfType<Abigail.Movement>();
+        var player = FindAnyObjectByType<Abigail.Movement>();
         var healthComponent = player.GetComponent<Health>();
 
         bool hasKey = LevelManager.Instance != null && LevelManager.Instance.hasKey;        
@@ -50,7 +50,7 @@ public class CheckpointManager : MonoBehaviour
     {
         if (PlayerPrefs.HasKey("PlayerHealth"))
         {
-            var player = FindObjectOfType<Abigail.Movement>();
+            var player = FindAnyObjectByType<Abigail.Movement>();
             if (player != null)
             {
                 var healthComponent = player.GetComponent<Health>();

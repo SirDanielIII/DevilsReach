@@ -48,7 +48,7 @@ public class SpiderChase : MonoBehaviour
 
         if (isChasing)
         {
-            rb.velocity = direction * speed;
+            rb.linearVelocity = direction * speed;
             transform.rotation = Quaternion.Euler(Vector3.forward * angle);
             if (!animator.GetBool("IsChasing"))
             {
@@ -57,7 +57,7 @@ public class SpiderChase : MonoBehaviour
         }
         else
         {
-            rb.velocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
             transform.rotation = lastChasingRotation;
             if (animator.GetBool("IsChasing"))
             {

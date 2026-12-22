@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Devil's Reach</title>
+<style>
+html { background:black }
+body { margin:0; height:100dvh; display:grid; place-items:center; overflow:hidden }
+canvas { display:block; width:min(100vw,177.77778dvh); height:min(56.25vw,100dvh); outline:none }
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" width="1920" height="1080" tabindex="0" aria-label="Devil's Reach"></canvas>
+<script src="Build/{{{ LOADER_FILENAME }}}"></script>
+<script>
+const canvas = document.querySelector("canvas");
+canvas.focus();
+window.addEventListener("keydown", event => {
+    // Keep the browser's native F11 shortcut available when Unity captures the keyboard.
+    if (event.key === "F11") {
+        event.stopImmediatePropagation();
+        return;
+    }
+    if (!event.altKey || event.key !== "Enter" || !document.fullscreenEnabled) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (event.repeat) return;
+    const toggle = document.fullscreenElement
+        ? document.exitFullscreen()
+        : document.documentElement.requestFullscreen();
+    toggle.catch(console.error);
+}, true);
+createUnityInstance(canvas, {
+#if PROGRESSIVE_ASSET_LOADING
+    primaryDataUrls: {{{ JSON.stringify(PRIMARY_DATA_FILES) }}},
+    secondaryDataUrls: {{{ JSON.stringify(SECONDARY_DATA_FILES) }}},
+#else
+    dataUrl: "Build/{{{ DATA_FILENAME }}}",
+#endif
+    frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+    codeUrl: "Build/{{{ CODE_FILENAME }}}",
+#if SYMBOLS_FILENAME
+    symbolsUrl: "Build/{{{ SYMBOLS_FILENAME }}}",
+#endif
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+    productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+    productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}}
+}).catch(console.error);
+</script>
+</body>
+</html>

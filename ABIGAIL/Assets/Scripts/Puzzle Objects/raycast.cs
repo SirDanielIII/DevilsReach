@@ -7,7 +7,7 @@ public class raycast : MonoBehaviour
 
     public float hitDistance;
     public bool hit;
-    public RaycastHit2D hitData;
+    [System.NonSerialized] public RaycastHit2D hitData;
 
     // Update is called once per frame
     void Update()

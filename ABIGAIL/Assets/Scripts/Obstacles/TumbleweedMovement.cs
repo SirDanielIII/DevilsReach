@@ -56,7 +56,7 @@ public class TumbleweedMovement : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (rb.velocity.x > -horizontalSpeed)
+        if (rb.linearVelocity.x > -horizontalSpeed)
         {
             rb.AddForce(Vector2.left * horizontalSpeed, ForceMode2D.Force);
         }
