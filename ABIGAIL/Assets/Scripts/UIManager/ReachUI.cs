@@ -61,6 +61,17 @@ public static class ReachUI
         return rect;
     }
 
+    public static Button CreateSign(Transform parent, string text, float y)
+    {
+        var sign = Box(parent, text, Vector2.zero, Vector2.zero, Color.white);
+        sign.raycastTarget = true;
+        var button = sign.gameObject.AddComponent<Button>();
+        button.targetGraphic = sign;
+        Label(sign.transform, "Label", text, Vector2.zero, Vector2.zero, 46, Cream, true);
+        Sign(button, y);
+        return button;
+    }
+
     public static void Sign(Button button, float y)
     {
         var rect = (RectTransform)button.transform;

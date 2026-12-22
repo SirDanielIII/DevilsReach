@@ -41,13 +41,13 @@ public class SceneManagement : MonoBehaviour
         }
         else
         {
-            // Continue can replay the ending, but must never point to the main menu.
+            PlayerPrefs.SetInt("GameCompleted", 1);
             SaveCurrentScene();
-            SceneManager.LoadScene(0);
+            EndingScreen.Show();
         }
     }
 
-    private static void ResetPlayerStateForNewLevel()
+    public static void ResetPlayerStateForNewLevel()
     {
         PlayerPrefs.DeleteKey("PlayerHealth");
         PlayerPrefs.DeleteKey("PlayerStamina");

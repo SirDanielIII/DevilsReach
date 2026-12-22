@@ -15,9 +15,15 @@ blending action, exploration, and narrative for mystery, western, and innovative
 - Download **[Windows 64-bit](https://github.com/SirDanielIII/DevilsReach/releases/download/v1.0.2/Devils_Reach-1.0.2_win64.zip)**. Extract the whole ZIP and run `ABIGAIL.exe`. Drag the title bar to move the window or its edges to resize it.
 - Download **[WebGL for desktop browsers](https://github.com/SirDanielIII/DevilsReach/releases/download/v1.0.2/Devils_Reach-1.0.2_web.zip)**. Extract the ZIP and [serve the folder over HTTP](web/README.md#play-in-a-browser).
 
+### Saving and finishing
+
+The game saves locally at scene changes and checkpoints. Choose **Main Menu** from the pause screen to save before leaving. **Continue Game** appears when a save is available. It resumes the saved scene or checkpoint with your health, stamina and key. Dialogue and unfinished puzzles restart from the beginning of that scene.
+
+After the final dialogue, press **Space** or click **Main Menu** on the ending screen. **Replay Ending** lets you revisit the final scene. **New Game** replaces your save. Windows and web saves are separate, and the browser keeps progress for the site where you played.
+
 ## Controls
 
-Both Unity builds use the same gameplay controls.
+Open **Controls** on the main menu for an in-game reference. Both Unity builds use the same gameplay controls.
 
 | Action | Input |
 | --- | --- |

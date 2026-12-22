@@ -6,31 +6,66 @@ using UnityEngine.UI;
 public class CreditsButtonHandler : MonoBehaviour
 {
     public GameObject creditsPanel;
-    public GameObject VersionLabel { get; set; }
+    public GameObject VersionLabel { get; private set; }
+    public GameObject ControlsPanel { get; private set; }
     private Button[] menuButtons;
-    private Button back;
+    private Button controlsButton;
+    private Button creditsBack;
+    private Button controlsBack;
 
-    void Start()
+    public void Initialize(Button[] choices, Button controls, GameObject version)
     {
+        menuButtons = choices;
+        VersionLabel = version;
+        controlsButton = controls;
+        controlsButton.onClick.AddListener(ToggleControls);
         creditsPanel.SetActive(false);
-        menuButtons = transform.parent.GetComponentsInChildren<Button>(true);
+        var shade = ReachUI.Box(transform.parent, "Controls page", Vector2.zero, Vector2.zero,
+            new Color32(27, 12, 23, 195));
+        shade.raycastTarget = true;
+        shade.rectTransform.anchorMin = Vector2.zero;
+        shade.rectTransform.anchorMax = Vector2.one;
+        ControlsPanel = shade.gameObject;
+        ControlsPanel.SetActive(false);
     }
 
     void Update()
     {
-        if (creditsPanel.activeSelf && Input.GetKeyDown(KeyCode.Escape))
-            ToggleCredits();
+        if (!Input.GetKeyDown(KeyCode.Escape)) return;
+        if (creditsPanel.activeSelf) ToggleCredits();
+        else if (ControlsPanel.activeSelf) ToggleControls();
+    }
+
+    public void ToggleControls()
+    {
+        if (controlsBack == null)
+        {
+            ControlsPage.Build(ControlsPanel.transform);
+            controlsBack = ReachUI.CreateSign(ControlsPanel.transform, "Back", -393);
+            controlsBack.onClick.AddListener(ToggleControls);
+        }
+        TogglePage(ControlsPanel, controlsBack, controlsButton.gameObject);
     }
 
     public void ToggleCredits()
     {
-        bool opening = !creditsPanel.activeSelf;
-        if (opening && back == null) BuildCredits();
+        if (creditsBack == null)
+        {
+            BuildCredits();
+            creditsBack = ReachUI.CreateSign(creditsPanel.transform, "Back", -393);
+            creditsBack.onClick.AddListener(ToggleCredits);
+        }
+        TogglePage(creditsPanel, creditsBack, gameObject);
+    }
+
+    private void TogglePage(GameObject page, Button back, GameObject opener)
+    {
+        bool opening = !page.activeSelf;
         foreach (var button in menuButtons)
             button.interactable = !opening;
         VersionLabel.SetActive(!opening);
-        creditsPanel.SetActive(opening);
-        EventSystem.current.SetSelectedGameObject(opening ? back.gameObject : gameObject);
+        page.SetActive(opening);
+        EventSystem.current.SetSelectedGameObject(opening ? back.gameObject : opener);
     }
 
     private void BuildCredits()
@@ -70,13 +105,6 @@ public class CreditsButtonHandler : MonoBehaviour
         Link(card, 452, 246, "Motion Array", "https://motionarray.com/learn/royalty-free-music/royalty-free-western-music/");
         Link(card, 680, 155, "DaFont", "https://www.dafont.com/");
 
-        var sign = ReachUI.Box(card, "Back", Vector2.zero, Vector2.zero, Color.white);
-        sign.raycastTarget = true;
-        back = sign.gameObject.AddComponent<Button>();
-        back.targetGraphic = sign;
-        ReachUI.Label(sign.transform, "Label", "Back", Vector2.zero, Vector2.zero, 46, ReachUI.Cream, true);
-        ReachUI.Sign(back, -393);
-        back.onClick.AddListener(ToggleCredits);
     }
 
     private static void Credit(Transform parent, float x, float y, string name, string role)

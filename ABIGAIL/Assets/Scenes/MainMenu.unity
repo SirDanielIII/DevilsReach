@@ -1231,7 +1231,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3661fc1ed6d194d0481a4ee0ab195ac3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SceneManagement: {fileID: 972638160}
   title: {fileID: 1573284708}
   newGame: {fileID: 1038991565}
   continueGame: {fileID: 775935062}
