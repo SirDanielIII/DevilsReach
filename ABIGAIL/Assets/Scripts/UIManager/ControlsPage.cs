@@ -33,7 +33,7 @@ public static class ControlsPage
         Row(left, -289, "F11", 94, "Toggle fullscreen (or <color=#FFC15D>Alt + Enter</color>)");
 
         Section(right, 310, "Chapel");
-        Row(right, 245, "E", 62, "<color=#FFC15D>Tap</color> to grab or release the light");
+        Row(right, 245, Spotlight.InteractKey.ToString(), 62, "<color=#FFC15D>Tap</color> to grab or release the light");
         Directions(right, 176, "Walk to move the spotlight");
         Row(right, 107, "Q", 62, "<color=#FFC15D>Hold</color> to turn counterclockwise");
         Row(right, 38, "E", 62, "<color=#FFC15D>Hold</color> to turn clockwise");

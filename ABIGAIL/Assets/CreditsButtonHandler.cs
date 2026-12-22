@@ -93,10 +93,12 @@ public class CreditsButtonHandler : MonoBehaviour
         Credit(card, -392, 76, "Daniel Zhuo", "Game design, art and programming");
         Credit(card, 392, 76, "Daniel Frankel", "Game design, sound effects and music");
 
-        ReachUI.Box(card, "Rule", new Vector2(0, -55), new Vector2(1460, 2), new Color32(169, 101, 50, 255));
+        ReachUI.Box(card, "Rule", new Vector2(0, -43), new Vector2(1460, 2), new Color32(169, 101, 50, 255));
+        ReachUI.Label(card, "Programming fixes", "Additional programming fixes for v1.0.2 by Daniel Zhuo and Codex",
+            new Vector2(0, -92), new Vector2(1560, 62), 33, ReachUI.Cream);
         ReachUI.Label(card, "Artwork", "Characters and obstacles by Aleeza Balbas     /     Backgrounds by DALL-E",
-            new Vector2(0, -113), new Vector2(1560, 65), 33, ReachUI.Cream);
-        ReachUI.Label(card, "Sources", "Music, sound and fonts", new Vector2(0, -201),
+            new Vector2(0, -146), new Vector2(1560, 62), 33, ReachUI.Cream);
+        ReachUI.Label(card, "Sources", "Music, sound and fonts", new Vector2(0, -222),
             new Vector2(1300, 62), 40, ReachUI.Gold, true);
         Link(card, -610, 270, "Fesliyan Studios", "https://www.fesliyanstudios.com/royalty-free-music/downloads-c/western-music/29");
         Link(card, -345, 170, "Uppbeat", "https://uppbeat.io/music/theme/western");
@@ -116,7 +118,7 @@ public class CreditsButtonHandler : MonoBehaviour
 
     private static void Link(Transform parent, float x, float width, string text, string url)
     {
-        var label = ReachUI.Label(parent, "Source", text, new Vector2(x, -268), new Vector2(width, 65), 31, Color.white);
+        var label = ReachUI.Label(parent, "Source", text, new Vector2(x, -282), new Vector2(width, 65), 31, Color.white);
         label.fontStyle = FontStyles.Underline;
         label.raycastTarget = true;
         var link = label.gameObject.AddComponent<Button>();
