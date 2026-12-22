@@ -11,10 +11,7 @@ public class Spotlight : MonoBehaviour
     public GameObject groundObject;
     public AudioSource barrelSlide;
 
-    private const float HoldThreshold = .18f;
-    private float heldTime;
-    private bool trackingE;
-    private bool releaseOnTap;
+    public const KeyCode InteractKey = KeyCode.F;
     private Lamp lamp;
 
     public bool InReach => Vector2.Distance(transform.position, connection.transform.position) <= 1.5f;
@@ -37,54 +34,36 @@ public class Spotlight : MonoBehaviour
             CancelInput();
             return;
         }
-        HandleInput(Input.GetKeyDown(KeyCode.E), Input.GetKey(KeyCode.E),
-            Input.GetKeyUp(KeyCode.E), Input.GetKey(KeyCode.Q), Time.deltaTime);
+        HandleInput(Input.GetKeyDown(InteractKey), Input.GetKey(KeyCode.E),
+            Input.GetKey(KeyCode.Q), Time.deltaTime);
     }
 
-    internal void HandleInput(bool ePressed, bool eHeld, bool eReleased, bool qHeld, float deltaTime)
+    internal void HandleInput(bool fPressed, bool eHeld, bool qHeld, float deltaTime)
     {
-        if (ePressed)
+        if (fPressed)
         {
-            // The press that grabs the light must never release it on key-up.
-            releaseOnTap = isConnected;
-            heldTime = 0;
-            if (!isConnected && InReach)
-            {
-                joint.connectedBody = connection;
-                isConnected = true;
-                m_Rigidbody.constraints = RigidbodyConstraints2D.FreezePositionY;
-                barrelSlide.Play();
-            }
-            trackingE = isConnected;
-        }
-
-        if (trackingE && eHeld)
-            heldTime += deltaTime;
-
-        bool clockwise = trackingE && eHeld && heldTime >= HoldThreshold;
-        if (clockwise || qHeld)
-            releaseOnTap = false;
-
-        if (eReleased && trackingE)
-        {
-            if (releaseOnTap)
+            if (isConnected)
             {
                 joint.connectedBody = null;
                 isConnected = false;
                 m_Rigidbody.constraints = RigidbodyConstraints2D.FreezeAll;
                 barrelSlide.Stop();
             }
-            trackingE = false;
+            else if (InReach)
+            {
+                joint.connectedBody = connection;
+                isConnected = true;
+                m_Rigidbody.constraints = RigidbodyConstraints2D.FreezePositionY;
+                barrelSlide.Play();
+            }
         }
 
-        int direction = !isConnected || clockwise == qHeld ? 0 : clockwise ? -1 : 1;
+        int direction = !isConnected || eHeld == qHeld ? 0 : eHeld ? -1 : 1;
         lamp.Aim(direction, deltaTime);
     }
 
     private void CancelInput()
     {
-        trackingE = false;
-        releaseOnTap = false;
         if (lamp != null)
             lamp.Aim(0, 0);
     }

@@ -33,7 +33,7 @@ Open **Controls** on the main menu for an in-game reference. Both Unity builds u
 | Enter or leave a cave | R when prompted |
 | Move in a cave | WASD or arrow keys |
 | Use the return pad | R while standing on the pad at a locked gate |
-| Move the chapel spotlight | Stand close and tap E to grab it. Walk to move it. Tap E again to release. |
+| Move the chapel spotlight | Stand close and tap F to grab it. Walk to move it. Tap F again to release. |
 | Aim the spotlight | With the spotlight grabbed, hold Q to rotate counterclockwise or E to rotate clockwise. |
 | Preview the chapel window | R to look outside, then R again to return |
 | Change saloon view | A/D or Left/Right arrows move one view at a time. Press the opposite direction to return to the front. |

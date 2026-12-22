@@ -23,7 +23,7 @@ internal sealed class ChapelHUD
 
         Keys(-151, "A", "D");
         Instruction(-151, "Move");
-        Keys(119, "E");
+        Keys(119, Spotlight.InteractKey.ToString());
         action = Instruction(119, "Tap to grab");
         Keys(441, "Q", "E");
         Instruction(441, "Hold to rotate");
