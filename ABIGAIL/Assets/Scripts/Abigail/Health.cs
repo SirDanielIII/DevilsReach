@@ -54,6 +54,27 @@ public class Health : MonoBehaviour
 
     private void Respawn()
     {
+        var game = GameManager.Instance;
+        if (!game.isSideView())
+        {
+            currentHealth = maxHealth;
+            game.topDownPlayer.SetActive(false);
+            game.sideViewPlayer.SetActive(true);
+            // A pending perspective switch can re-enable both cameras on the next frame.
+            game.sideViewCamera.Priority = 11;
+            game.topDownCamera.Priority = 0;
+            game.sideViewCamera.enabled = true;
+            game.topDownCamera.enabled = false;
+            game.isSideViewActive = true;
+        }
+
+        // Checkpoints are always on the surface. Run the reset and trap coroutine
+        // on the active character even if the lethal hit occurred underground.
+        game.sideViewPlayer.GetComponent<Health>().RespawnAtCheckpoint();
+    }
+
+    private void RespawnAtCheckpoint()
+    {
         currentHealth = maxHealth;
         if (healthBar != null)
         {
@@ -64,17 +85,8 @@ public class Health : MonoBehaviour
             playerMovement.stamina = playerMovement.staminaTotal;
             staminaBar.SetMaxStamina(playerMovement.staminaTotal);
         }
-        if (!GameManager.Instance.isSideView())
-        {
-            GameManager.Instance.topDownPlayer.SetActive(false);
-            GameManager.Instance.sideViewPlayer.SetActive(true);
-            GameManager.Instance.sideViewPlayer.GetComponent<Health>().RestoreHealth(currentHealth);
-            GameManager.Instance.sideViewCamera.enabled = true;
-            GameManager.Instance.topDownCamera.enabled = false;
-            GameManager.Instance.isSideViewActive = true;
-            // StartCoroutine(GameManager.Instance.EnableCamerasAfterDelay(0.1f));
-        }
         transform.position = CheckpointManager.Instance.GetRespawnPoint();
+        GameManager.Instance.ResetCameraTracking();
         GameObject[] tumbleweeds = GameObject.FindGameObjectsWithTag("Tumbleweed");
         foreach (GameObject tumbleweed in tumbleweeds)
         {

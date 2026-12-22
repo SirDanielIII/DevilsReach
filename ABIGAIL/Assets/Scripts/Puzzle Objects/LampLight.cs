@@ -20,6 +20,9 @@ public class LampLight : MonoBehaviour
 
     private void Update()
     {
+        if (isSolved || QuitMenuController.isMenuOpen)
+            return;
+
         Vector3 direction = transform.right;
         Vector3 startPosition = transform.position;
 
@@ -61,7 +64,6 @@ public class LampLight : MonoBehaviour
                 lineRenderer.positionCount = reflections + 2;
                 lineRenderer.SetPosition(reflections + 1, finalPosition);
 
-                // Do something when the ray hits a window
                 isSolved = true;
 
             }

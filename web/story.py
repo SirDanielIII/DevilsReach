@@ -44,7 +44,8 @@ def build(assets, out):
     artwork = assets / "Artwork"
     images = {"story_title.png": artwork / "platformingBackground.png"}
     for button in ("1", "1_hover", "2", "2_hover"):
-        images[f"story_button_{button}.png"] = artwork / "Obstacles" / f"ui_button_{button}.png"
+        folder = assets / "Resources/UI" if button.startswith("1") else artwork / "Obstacles"
+        images[f"story_button_{button}.png"] = folder / f"ui_button_{button}.png"
 
     sprites = {}
     for meta in (assets / "Cutscenes").glob("*.png.meta"):

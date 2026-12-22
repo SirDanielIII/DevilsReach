@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class LevelManager : MonoBehaviour
@@ -17,7 +15,6 @@ public class LevelManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject);
         }
         else if (Instance != this)
         {
@@ -31,13 +28,14 @@ public class LevelManager : MonoBehaviour
 
     void LoadKeyState()
     {
-        if (PlayerPrefs.HasKey("HasKey"))
+        hasKey = PlayerPrefs.GetInt("SavedScene", -1) == gameObject.scene.buildIndex &&
+                 PlayerPrefs.GetInt("HasKey", 0) == 1;
+        if (hasKey)
         {
-            hasKey = PlayerPrefs.GetInt("HasKey") == 1;
-        }
-        else
-        {
-            hasKey = false;
+            // Each level has one key. Restore its absence without replaying the pickup.
+            var pickup = FindAnyObjectByType<KeyPickup>();
+            if (pickup != null)
+                pickup.gameObject.SetActive(false);
         }
 
         if (UIManager.Instance != null)

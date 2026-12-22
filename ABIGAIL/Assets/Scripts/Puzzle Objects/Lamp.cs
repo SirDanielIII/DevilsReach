@@ -1,48 +1,34 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Lamp : MonoBehaviour
 {
-    public GameObject spotlight_object;
-    private Spotlight spotlight_script;
     public float RotationAmount;
-    private readonly float delayBetweenInputs = 0.05f;
-    private float t;
     public AudioSource lampRotate;
 
-    // Start is called before the first frame update
-    void Start()
-    {
-        spotlight_script = spotlight_object.GetComponent<Spotlight>();
-    }
+    private const float StepTime = .05f;
+    private int lastDirection;
+    private float untilStep;
 
-    // Update is called once per frame
-    void Update()
+    internal void Aim(int direction, float deltaTime)
     {
-        if (spotlight_script.isConnected == true)
+        if (direction != lastDirection)
         {
-            if (Input.GetKeyDown("z") || Input.GetKeyDown("x"))
-            {
-                lampRotate.Play();
-            }
-            if (Input.GetKeyUp("z") || Input.GetKeyUp("x"))
-            {
+            lastDirection = direction;
+            untilStep = 0;
+            if (direction == 0)
                 lampRotate.Stop();
-            }
-            if (Input.GetKey("z") && t <= 0)
-            {
-                transform.eulerAngles += Vector3.forward * RotationAmount;
-                t = delayBetweenInputs;
-            }
-                
-            if (Input.GetKey("x") && t <= 0)
-            {
-                transform.eulerAngles += Vector3.forward * -RotationAmount;
-                t = delayBetweenInputs;
-            }
-            t -= Time.deltaTime;
+            else
+                lampRotate.Play();
+        }
+        if (direction == 0)
+            return;
 
+        untilStep -= deltaTime;
+        if (untilStep <= 0)
+        {
+            // Take one visible step at a time so a slow frame cannot skip the window.
+            transform.Rotate(0, 0, direction * RotationAmount);
+            untilStep = Mathf.Max(0, untilStep + StepTime);
         }
     }
 }

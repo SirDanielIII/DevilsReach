@@ -1,7 +1,7 @@
 using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 using Abigail;
+using UnityEngine;
+using UnityEngine.UI;
 
 public class CameraChange : MonoBehaviour
 {
@@ -9,54 +9,80 @@ public class CameraChange : MonoBehaviour
     public Camera unsolvedCam;
     public Camera solvedCam;
     public GameObject lamplight_object;
-    private LampLight lamplight_script;
-    public GameObject playerObject; // Renamed to avoid conflict with the Player GameObject
+    public GameObject playerObject;
 
-    private Movement movement; // Declared movement script reference
+    private Movement movement;
+    private Spotlight spotlight;
+    private LampLight beam;
+    private ChapelHUD hud;
+    private bool revealing;
 
-    // Start is called before the first frame update
-    void Start()
+    private void Start()
     {
-        lamplight_script = lamplight_object.GetComponent<LampLight>();
-        churchCam.enabled = true;
-        unsolvedCam.enabled = false;
-        solvedCam.enabled = false;
-
-        // Get reference to the Movement script
         movement = playerObject.GetComponent<Movement>();
+        beam = lamplight_object.GetComponent<LampLight>();
+        spotlight = lamplight_object.GetComponentInParent<Spotlight>();
+        hud = new ChapelHUD();
+        Show(churchCam);
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Show(Camera active)
     {
-        if (Input.GetKeyDown("r"))
-        {
-            if (churchCam.enabled)
-            {
-                // Disable Movement script
-                movement.enabled = false;
+        churchCam.enabled = active == churchCam;
+        unsolvedCam.enabled = active == unsolvedCam;
+        solvedCam.enabled = active == solvedCam;
+        movement.enabled = churchCam.enabled;
+        spotlight.enabled = churchCam.enabled;
+        if (!movement.enabled)
+            playerObject.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+    }
 
-                if (lamplight_script.isSolved)
-                {
-                    churchCam.enabled = false;
-                    solvedCam.enabled = true;
-                    unsolvedCam.enabled = false;
-                }
-                else
-                {
-                    churchCam.enabled = false;
-                    solvedCam.enabled = false;
-                    unsolvedCam.enabled = true;
-                }
-            }
-            else
-            {
-                // Enable Movement script
-                movement.enabled = true;
-                churchCam.enabled = true;
-                unsolvedCam.enabled = false;
-                solvedCam.enabled = false;
-            }
+    private void LateUpdate()
+    {
+        // Check the result after this frame's ray has been traced.
+        if (solvedCam.rect != churchCam.rect)
+            solvedCam.rect = unsolvedCam.rect = churchCam.rect;
+        if (revealing)
+            return;
+
+        if (beam.isSolved && !QuitMenuController.isMenuOpen)
+        {
+            StartCoroutine(RevealWindow());
+            return;
         }
+
+        if (!QuitMenuController.isMenuOpen && Input.GetKeyDown(KeyCode.R))
+            Show(churchCam.enabled ? unsolvedCam : churchCam);
+        hud.Refresh(churchCam.enabled, spotlight);
+    }
+
+    private IEnumerator RevealWindow()
+    {
+        revealing = true;
+        // Don't allow a pause or another input to interrupt the scene change.
+        var pause = FindAnyObjectByType<QuitMenuController>();
+        if (pause != null)
+            pause.enabled = false;
+        spotlight.enabled = false;
+        movement.enabled = false;
+        hud.HideControls();
+        yield return new WaitForSeconds(.3f);
+        yield return Fade(hud.fade, 0, 1, .36f);
+        Show(solvedCam);
+        hud.ShowCaption();
+        yield return Fade(hud.fade, 1, 0, .55f);
+        yield return new WaitForSeconds(1.95f);
+        yield return Fade(hud.fade, 0, 1, .75f);
+        SceneManagement.Instance.LoadNextScene();
+    }
+
+    private static IEnumerator Fade(Image image, float from, float to, float duration)
+    {
+        for (float t = 0; t < duration; t += Time.deltaTime)
+        {
+            image.color = new Color(0, 0, 0, Mathf.SmoothStep(from, to, t / duration));
+            yield return null;
+        }
+        image.color = new Color(0, 0, 0, to);
     }
 }

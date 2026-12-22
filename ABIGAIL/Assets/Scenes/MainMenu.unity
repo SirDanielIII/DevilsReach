@@ -1232,6 +1232,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   SceneManagement: {fileID: 972638160}
+  title: {fileID: 1573284708}
+  newGame: {fileID: 1038991565}
+  continueGame: {fileID: 775935062}
+  credits: {fileID: 1396623904}
+  quit: {fileID: 48891717}
 --- !u!1 &972638159
 GameObject:
   m_ObjectHideFlags: 0

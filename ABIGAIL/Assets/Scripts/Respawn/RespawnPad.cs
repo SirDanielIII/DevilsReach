@@ -5,11 +5,11 @@ public class RespawnPad : MonoBehaviour
 {
     public Vector3 respawnPosition;
 
-    private bool playerIsOnPad = false; 
+    public bool PlayerIsOnPad { get; private set; }
 
     void Update()
     {
-        if (playerIsOnPad && Input.GetKeyDown(KeyCode.R))
+        if (PlayerIsOnPad && !QuitMenuController.isMenuOpen && Input.GetKeyDown(KeyCode.R))
         {
             RespawnPlayer();
         }
@@ -19,7 +19,7 @@ public class RespawnPad : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Abigail"))
         {
-            playerIsOnPad = true;
+            PlayerIsOnPad = true;
         }
     }
 
@@ -27,7 +27,7 @@ public class RespawnPad : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Abigail"))
         {
-            playerIsOnPad = false;
+            PlayerIsOnPad = false;
         }
     }
 
@@ -35,7 +35,8 @@ public class RespawnPad : MonoBehaviour
     {
         GameObject player = GameObject.FindGameObjectWithTag("Abigail");
         player.transform.position = respawnPosition;
-                GameObject[] tumbleweeds = GameObject.FindGameObjectsWithTag("Tumbleweed");
+        GameManager.Instance.ResetCameraTracking();
+        GameObject[] tumbleweeds = GameObject.FindGameObjectsWithTag("Tumbleweed");
         foreach (GameObject tumbleweed in tumbleweeds)
         {
             Destroy(tumbleweed);
