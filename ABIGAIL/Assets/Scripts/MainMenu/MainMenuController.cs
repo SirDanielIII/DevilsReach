@@ -30,13 +30,14 @@ public class MainMenuController : MonoBehaviour
     public void ContinueGame()
     {
         int sceneToLoad = PlayerPrefs.GetInt("SavedScene", 1);
+        // Older builds could save the menu itself when quitting.
+        if (sceneToLoad <= 0 || sceneToLoad >= SceneManager.sceneCountInBuildSettings)
+            sceneToLoad = 1;
         SceneManager.LoadScene(sceneToLoad, LoadSceneMode.Single);
     }
 
     public void QuitGame()
     {
-        SceneManagement.SaveGameState();
-        Debug.Log("Game is exiting...");
         Application.Quit();
     }
 }

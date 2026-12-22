@@ -5,18 +5,31 @@ public class CheckpointManager : MonoBehaviour
 {
     public static CheckpointManager Instance { get; private set; }
     private Vector2 currentRespawnPoint;
+    private Abigail.Movement player;
+    private Health sideHealth;
+    private Health topHealth;
 
     private void Awake()
     {
-        if (Instance == null)
-        {
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
-        }
-        else
-        {
-            Destroy(gameObject); 
-        }
+        Instance = this;
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
+    }
+
+    private void Start()
+    {
+        // The level owns these objects. The side-view player still holds stamina
+        // while inactive in the caves. Restore after Awake, before trigger callbacks.
+        var game = GameManager.Instance;
+        player = game.sideViewPlayer.GetComponent<Abigail.Movement>();
+        sideHealth = game.sideViewPlayer.GetComponent<Health>();
+        topHealth = game.topDownPlayer.GetComponent<Health>();
+        currentRespawnPoint = player.transform.position;
+        LoadPlayerState();
     }
 
     public void SetRespawnPoint(Vector2 newRespawnPoint)
@@ -32,8 +45,7 @@ public class CheckpointManager : MonoBehaviour
 
     public void SavePlayerStateAtCheckpoint()
     {
-        var player = FindAnyObjectByType<Abigail.Movement>();
-        var healthComponent = player.GetComponent<Health>();
+        var healthComponent = GameManager.Instance.isSideView() ? sideHealth : topHealth;
 
         bool hasKey = LevelManager.Instance != null && LevelManager.Instance.hasKey;        
         PlayerPrefs.SetInt("PlayerHealth", healthComponent.currentHealth);
@@ -48,31 +60,28 @@ public class CheckpointManager : MonoBehaviour
 
     public void LoadPlayerState()
     {
-        if (PlayerPrefs.HasKey("PlayerHealth"))
-        {
-            var player = FindAnyObjectByType<Abigail.Movement>();
-            if (player != null)
-            {
-                var healthComponent = player.GetComponent<Health>();
-                int health = PlayerPrefs.GetInt("PlayerHealth");
-                float stamina = PlayerPrefs.GetFloat("PlayerStamina");
-                Vector2 checkpointPosition = new Vector2(PlayerPrefs.GetFloat("CheckpointPositionX"), PlayerPrefs.GetFloat("CheckpointPositionY"));
-                bool hasKey = PlayerPrefs.GetInt("HasKey", 0) == 1;
+        if (PlayerPrefs.GetInt("SavedScene", -1) != gameObject.scene.buildIndex ||
+            !PlayerPrefs.HasKey("PlayerHealth"))
+            return;
 
-                healthComponent.currentHealth = health;
-                player.stamina = stamina;
-                player.transform.position = checkpointPosition;
-                if (LevelManager.Instance != null)
-                {
-                    LevelManager.Instance.hasKey = hasKey;
-                    UIManager.Instance.UpdateKeyIndicator(hasKey);
-                }
-            }
-        
-            else
-            {
-                // Debug.LogWarning("Player object not found, cannot load state.");
-            }
+        int health = PlayerPrefs.GetInt("PlayerHealth");
+        sideHealth.RestoreHealth(health);
+        topHealth.RestoreHealth(health);
+        player.stamina = Mathf.Clamp(PlayerPrefs.GetFloat("PlayerStamina", player.staminaTotal),
+                                     0f, player.staminaTotal);
+        if (PlayerPrefs.HasKey("CheckpointPositionX") && PlayerPrefs.HasKey("CheckpointPositionY"))
+        {
+            currentRespawnPoint = new Vector2(PlayerPrefs.GetFloat("CheckpointPositionX"),
+                                              PlayerPrefs.GetFloat("CheckpointPositionY"));
+            player.transform.position = new Vector3(currentRespawnPoint.x, currentRespawnPoint.y,
+                                                    player.transform.position.z);
+        }
+
+        if (LevelManager.Instance != null)
+        {
+            LevelManager.Instance.hasKey = PlayerPrefs.GetInt("HasKey") == 1;
+            if (UIManager.Instance != null)
+                UIManager.Instance.UpdateKeyIndicator(LevelManager.Instance.hasKey);
         }
     }
 }

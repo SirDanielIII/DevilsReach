@@ -67,7 +67,7 @@ namespace Abigail
         private Health playerHealth;
         public AudioSource jumpSound;
 
-        void Start()
+        void Awake()
         {
             // Get the player's attributes
             rb = GetComponent<Rigidbody2D>();
